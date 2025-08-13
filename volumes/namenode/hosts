@@ -1,0 +1,5 @@
+127.0.0.1	localhost
+10.9.0.5	namenode
+10.9.0.6	datanode1
+10.9.0.7	datanode2
+10.9.0.8	datanode3

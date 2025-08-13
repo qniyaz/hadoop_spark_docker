@@ -1,0 +1,22 @@
+FROM ubuntu:focal
+
+RUN apt-get update --fix-missing && apt upgrade -y
+RUN apt-get install -y \
+		net-tools \
+		iputils-ping \
+		openjdk-11-jdk \
+		scala
+
+RUN apt-get install -y python3 && apt-get install -y python3-pip && apt-get install -y jupyter
+
+RUN pip3 install findspark
+
+RUN apt-get clean
+
+COPY ../hadoop-3.2.4.tar.gz /
+COPY ../spark-3.2.4-bin-hadoop3.2.tgz /
+
+# Expose ports for Spark Web UI and Jupyter
+EXPOSE 4040 8888
+
+CMD /bin/bash

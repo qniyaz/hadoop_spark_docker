@@ -1,0 +1,56 @@
+version: "3"
+
+services:
+    namenode:
+        build: 
+            context: ./
+            dockerfile: ./Dockerfile_NameNode
+        container_name: namenode
+        tty: true
+        volumes:
+                - ./volumes/namenode:/volumes
+        networks:
+            hadoop_net:
+                ipv4_address: 10.9.0.5
+    
+    datanode1:
+        build: 
+            context: ./
+            dockerfile: ./Dockerfile_DataNode
+        container_name: datanode1
+        tty: true
+        volumes:
+                - ./volumes/datanode:/volumes
+        networks:
+            hadoop_net:
+                ipv4_address: 10.9.0.6
+                
+    datanode2:
+        build:
+            context: ./
+            dockerfile: ./Dockerfile_DataNode
+        container_name: datanode2
+        tty: true
+        volumes:
+                - ./volumes/datanode:/volumes
+        networks:
+            hadoop_net:
+                ipv4_address: 10.9.0.7       
+    datanode3:
+        build: 
+            context: ./
+            dockerfile: ./Dockerfile_DataNode
+        container_name: datanode3
+        tty: true
+        volumes:
+                - ./volumes/datanode:/volumes
+        networks:
+            hadoop_net:
+                ipv4_address: 10.9.0.8
+                                               
+networks:
+    hadoop_net:
+        name: hadoop_net
+        ipam:
+            config:
+                - subnet: 10.9.0.0/24
